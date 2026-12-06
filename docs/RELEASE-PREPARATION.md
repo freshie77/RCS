@@ -29,6 +29,10 @@ The gateway address is a documentation-only placeholder. The local SIP configura
 - U.S. Copyright Office, computer programs: https://www.copyright.gov/register/tx-programs.html
 - GNU GPL FAQ: https://www.gnu.org/licenses/gpl-faq.html
 
+## Deployment statistics
+
+The owner authorized a daily aggregate-only README update from the existing household log. The reporting code is independently configurable and opens the database read-only. It must remain free of household data and private deployment details; only cumulative event counts, deduplicated tracked-call counts and date-level coverage may leave the host. See [Deployment statistics](DEPLOYMENT-STATISTICS.md). The reporting service is separate from call screening and must never alter the live telephone system.
+
 ## Next action
 
 Finish standalone installation preparation, provenance review, and end-to-end lab testing.

@@ -2,6 +2,52 @@
 
 A working residential landline call-screening prototype built around Asterisk, a Grandstream HT813 FXO/FXS gateway, speech-to-text, and a SIP/PSTN connection.
 
+<!-- RCS-STATS:BEGIN -->
+<!-- RCS-STATS-TOTAL events=444 calls=78 -->
+## Live deployment statistics
+
+**Log coverage:** 2026-10-02 through 2026-12-05 (UTC dates).
+
+**Snapshot:** 2026-12-06 (UTC); refreshed daily from an active household installation.
+
+### Cumulative screening activity
+
+| Recorded event | Count |
+| --- | ---: |
+| Recipient-name checks rejected | 121 |
+| Number or prefix blocked | 0 |
+| Recipient-name checks passed | 22 |
+| Trusted-number bypasses | 98 |
+| Recognition errors logged | 5 |
+| Empty recognition results (including retries) | 28 |
+| Unknown-number lookups | 170 |
+| Other log events | 0 |
+| **Total log events** | **444** |
+
+These are log events, not unique calls or callers. A single call can generate multiple events.
+
+### Individually tracked calls
+
+319 older log events (2026-10-02 through 2026-11-18) lack call IDs and are excluded from the per-call breakdown.
+
+**78 distinct call IDs** recorded from 2026-11-19 through 2026-12-05.
+
+| Recorded call-level decision | Calls |
+| --- | ---: |
+| Recipient-name rejection recorded | 36 |
+| Number or prefix block recorded | 0 |
+| Successful recipient check recorded | 2 |
+| Trusted-number bypass recorded | 32 |
+| Recognition error recorded | 0 |
+| No definitive decision recorded | 8 |
+| Multiple decision types recorded | 0 |
+| **Total tracked calls** | **78** |
+
+A rejection is a screening outcome, not proof that a caller was a scammer. A pass or trusted-number bypass is not proof of caller identity or successful connection. Recognition errors may take the configured fail-open path; calls without a recorded definitive decision are not counted as explicit rejections. The figures do not establish a fraud-prevention rate or guarantee protection.
+
+Only aggregate counts and date-level coverage are published; no names, telephone numbers, transcripts, recordings, call IDs, or individual call timestamps are included.
+<!-- RCS-STATS:END -->
+
 ## Product rule
 
 The screening question is deliberately simple:

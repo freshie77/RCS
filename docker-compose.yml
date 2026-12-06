@@ -1,0 +1,24 @@
+services:
+  asterisk:
+    build: .
+    image: rcs-asterisk
+    container_name: rcs-asterisk
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      RCS_WHISPER_URL: ${RCS_WHISPER_URL:-http://127.0.0.1:18080/inference}
+    volumes:
+      - ./pjsip.conf:/etc/asterisk/pjsip.conf:ro
+      - ./extensions.conf:/etc/asterisk/extensions.conf:ro
+      - ./rtp.conf:/etc/asterisk/rtp.conf:ro
+      - ./modules.conf:/etc/asterisk/modules.conf:ro
+      - ./agi-bin:/usr/share/asterisk/agi-bin:ro
+      - ./sounds:/usr/share/asterisk/sounds/custom:ro
+      - ./allowed_names.json:/etc/rcs/allowed_names.json:ro
+      - ./data:/var/lib/asterisk/rcs
+    healthcheck:
+      test: ["CMD-SHELL", "asterisk -rx 'pjsip show transports' | grep -q 'transport-udp' && asterisk -rx 'pjsip show endpoint 1001' | grep -q 'Endpoint:  1001' && ! asterisk -rx 'module show like chan_sip' | grep -q 'chan_sip.so.*Running'"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s

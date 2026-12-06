@@ -1,0 +1,21 @@
+# Household-specific and operational data
+allowed_names.json
+data/
+*.db
+*.sqlite
+*.sqlite3
+*.wav
+.env
+.env.*
+*.pem
+*.key
+pjsip.local.conf
+
+# Local deployment configuration and generated artifacts
+pjsip.conf
+backups/
+logs/
+recordings/
+__pycache__/
+*.pyc
+*.zip

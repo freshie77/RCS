@@ -2,6 +2,8 @@
 
 A working residential landline call-screening prototype built around Asterisk, a Grandstream HT813 FXO/FXS gateway, speech-to-text, and a SIP/PSTN connection.
 
+**Deployment context:** These results come from a residential Comcast/Xfinity voice line with its existing call-screening protections enabled. RCS operates downstream of those protections: its logs cover calls that reached the household's RCS gateway after carrier-side screening, not all calls received by the carrier. This provides evidence of additional screening activity alongside existing protection, rather than a controlled comparison or a verified count of scams.
+
 <!-- RCS-STATS:BEGIN -->
 <!-- RCS-STATS-TOTAL events=444 calls=78 -->
 ## Live deployment statistics

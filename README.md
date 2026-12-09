@@ -10,7 +10,7 @@ A working residential landline call-screening prototype built around Asterisk, a
 
 **Log coverage:** 2026-10-02 through 2026-12-07 (UTC dates).
 
-**Snapshot:** 2026-12-08 (UTC); refreshed daily from an active household installation.
+**Snapshot:** 2026-12-09 (UTC); refreshed daily from an active household installation.
 
 ### Cumulative screening activity
 

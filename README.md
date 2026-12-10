@@ -5,12 +5,12 @@ A working residential landline call-screening prototype built around Asterisk, a
 **Deployment context:** These results come from a residential Comcast/Xfinity voice line with its existing call-screening protections enabled. RCS operates downstream of those protections: its logs cover calls that reached the household's RCS gateway after carrier-side screening, not all calls received by the carrier. This provides evidence of additional screening activity alongside existing protection, rather than a controlled comparison or a verified count of scams.
 
 <!-- RCS-STATS:BEGIN -->
-<!-- RCS-STATS-TOTAL events=461 calls=89 -->
+<!-- RCS-STATS-TOTAL events=464 calls=91 -->
 ## Live deployment statistics
 
-**Log coverage:** 2026-10-02 through 2026-12-07 (UTC dates).
+**Log coverage:** 2026-10-02 through 2026-12-09 (UTC dates).
 
-**Snapshot:** 2026-12-09 (UTC); refreshed daily from an active household installation.
+**Snapshot:** 2026-12-10 (UTC); refreshed daily from an active household installation.
 
 ### Cumulative screening activity
 
@@ -19,12 +19,12 @@ A working residential landline call-screening prototype built around Asterisk, a
 | Recipient-name checks rejected | 122 |
 | Number or prefix blocked | 0 |
 | Recipient-name checks passed | 23 |
-| Trusted-number bypasses | 105 |
+| Trusted-number bypasses | 106 |
 | Recognition errors logged | 5 |
-| Empty recognition results (including retries) | 32 |
-| Unknown-number lookups | 174 |
+| Empty recognition results (including retries) | 33 |
+| Unknown-number lookups | 175 |
 | Other log events | 0 |
-| **Total log events** | **461** |
+| **Total log events** | **464** |
 
 These are log events, not unique calls or callers. A single call can generate multiple events.
 
@@ -32,18 +32,18 @@ These are log events, not unique calls or callers. A single call can generate mu
 
 319 older log events (2026-10-02 through 2026-11-18) lack call IDs and are excluded from the per-call breakdown.
 
-**89 distinct call IDs** recorded from 2026-11-19 through 2026-12-07.
+**91 distinct call IDs** recorded from 2026-11-19 through 2026-12-09.
 
 | Recorded call-level decision | Calls |
 | --- | ---: |
 | Recipient-name rejection recorded | 37 |
 | Number or prefix block recorded | 0 |
 | Successful recipient check recorded | 3 |
-| Trusted-number bypass recorded | 39 |
+| Trusted-number bypass recorded | 40 |
 | Recognition error recorded | 0 |
-| No definitive decision recorded | 10 |
+| No definitive decision recorded | 11 |
 | Multiple decision types recorded | 0 |
-| **Total tracked calls** | **89** |
+| **Total tracked calls** | **91** |
 
 A rejection is a screening outcome, not proof that a caller was a scammer. A pass or trusted-number bypass is not proof of caller identity or successful connection. Recognition errors may take the configured fail-open path; calls without a recorded definitive decision are not counted as explicit rejections. The figures do not establish a fraud-prevention rate or guarantee protection.
 

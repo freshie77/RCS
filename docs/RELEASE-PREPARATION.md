@@ -10,7 +10,7 @@
 
 ## Candidate status
 
-The source implements Asterisk AGI recipient matching, trusted-number and blocked-number lookups, retry on empty recognition, and the existing recognition-error fail-open behavior. It uses an independently configured local HTTP speech-to-text service. Automatic trust after a successful check is implemented; household controls for optional whitelisting and configurable failure handling are planned, not shipped. Unique call identifiers and other later production enhancements require reconciliation and testing as part of release engineering.
+The source implements Asterisk AGI recipient matching, trusted-number and blocked-number lookups, retry on empty recognition, and the existing recognition-error fail-open behavior. It uses an independently configured local HTTP speech-to-text service. The screening logic and dialplan implement the household’s choices for automatic trust and error routing. Subscriber access to these choices depends on the implementation. Unique call identifiers and other later production enhancements require reconciliation and testing as part of release engineering.
 
 The gateway address is a documentation-only placeholder. The local SIP configuration and prompt recordings must be supplied by the installer. This repository is not a validated turnkey installation. North American phone-number normalization and English ASCII matching require further international and accessibility validation.
 

@@ -23,3 +23,5 @@ The existing scheduled publisher was run manually as an end-to-end check. Its RE
 Production URL: https://preventthering.org. The apex is a proxied CNAME to preventthering.pages.dev. HTTP redirects to HTTPS. All six routes passed browser checks at the custom domain. The certificate covers the apex, and the rendered correspondence matches the source text. Pages serves only website assets. The existing IONOS MX and TXT records were preserved. The public contact link uses GitHub Issues. Verify a dedicated address before publishing it or changing mail routing.
 
 Homepage layout decision · December 14. Group the three screening event counts together. Render individually tracked calls in a separate row with their own coverage dates. The outreach and statement previews use headings and links without duplicate labels.
+
+December 14 clarification. Distinguish the operator’s screening and trust policies from any subscriber interface. A provider decides whether and how to expose those choices. The household uses automatic trust and allows calls through on specified screening errors.

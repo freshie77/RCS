@@ -29,3 +29,4 @@ December 14 clarification. Distinguish the operator’s screening and trust poli
 Correspondence layout · December 14. Each dated entry contains its complete published text, including repeated passages. Keep the organization and date dropdowns, original wording and privacy redactions.
 
 Recipient categories · December 14. Selecting a category shows only that group. Show all restores the full directory. Preserve message links, browser history and the complete no-script archive.
+\nHomepage follow-up · December 14. Contact prioritizes email, with the public repository and issue tracker secondary. Correspondence counts state separately the outgoing emails, submitted forms and organization entries. Results repeats the tracked-call total in its own visually distinct summary.

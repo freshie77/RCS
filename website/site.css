@@ -21,3 +21,4 @@
 .contact button.cta{background:var(--ink);color:white;border:0;cursor:pointer;font:inherit;font-weight:650;margin:0 .6rem .45rem 0}
 .contact button.cta:hover{background:var(--sea)}
 .contact button[hidden]{display:none}
+\n.contact .primary-contact{padding:1rem 0;border:0;background:transparent}.contact-name{font-weight:700;margin-bottom:.2rem}.secondary-contact{font-size:.92rem;color:#465e70;margin-top:2rem}.tracked-section .tracked{margin:1rem 0}\n

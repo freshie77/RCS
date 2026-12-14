@@ -26,12 +26,24 @@ def chart(labels,values):
 
 def render():
     s=parse(Path('README.md').read_text())
+    # Pages uses a single-commit checkout. Deepen it without changing the
+    # checked-out revision. Preserve verified baseline points if Git is offline.
     history={}
+    if subprocess.check_output(['git','rev-parse','--is-shallow-repository'],text=True).strip()=='true':
+        try:
+            subprocess.run(['git','-c','credential.interactive=false','fetch','--quiet','--no-tags','--depth=120','https://github.com/freshie77/RCS.git','main'],timeout=25,check=True,stdin=subprocess.DEVNULL)
+        except (subprocess.CalledProcessError,subprocess.TimeoutExpired):
+            print('History fetch unavailable. Using checked-in baseline and current snapshot.')
     for rev in subprocess.check_output(['git','log','-90','--format=%H','--','README.md'],text=True).splitlines():
         raw=subprocess.check_output(['git','show',rev+':README.md'],text=True)
         if '<!-- RCS-STATS:BEGIN -->' in raw:
             old=parse(raw)
             history.setdefault(old['snapshot'],old['calls'])
+    for line in Path('docs/tracked-history.csv').read_text().splitlines()[1:]:
+        day,num=line.split(',')
+        if day < s['snapshot']:
+            history.setdefault(day,int(num))
+    history={k:history[k] for k in sorted(history)[-90:]}
     history[s['snapshot']]=s['calls']
     trend=chart([date(k) for k in sorted(history)], [history[k] for k in sorted(history)])
     def metrics():

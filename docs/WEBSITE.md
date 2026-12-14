@@ -27,3 +27,5 @@ Homepage layout decision · December 14. Group the three screening event counts 
 December 14 clarification. Distinguish the operator’s screening and trust policies from any subscriber interface. A provider decides whether and how to expose those choices. The household uses automatic trust and allows calls through on specified screening errors.
 
 Correspondence layout · December 14. Each dated entry contains its complete published text, including repeated passages. Keep the organization and date dropdowns, original wording and privacy redactions.
+
+Recipient categories · December 14. Selecting a category shows only that group. Show all restores the full directory. Preserve message links, browser history and the complete no-script archive.

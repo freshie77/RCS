@@ -53,8 +53,8 @@ def render():
         f"<p><b>Screening events</b> · {s['start']} – {s['end']} UTC</p>"
         + metrics()
         + f"<div class='tracked'><strong>{s['calls']:,}</strong><div><b>Individually tracked calls</b>"
-          f"<br>{s['first']} – {s['last']} UTC</div>"
-          "<p>One call can generate several screening events. Here, each call counts once.</p></div>"
+          f"<br>{s['first']} – {s['last']} UTC</div></div>"
+        + f"<p class='stats-note'>These figures cover different periods. RCS has logged events since {s['start']}; call IDs were added later, so individually tracked calls begin {s['first']}. A call can also generate several events. The {s['legacy']:,} older events have no call ID and cannot be counted as individual calls.</p>"
           f"<p class='fine'>Daily snapshot · {date(s['snapshot'])} UTC</p>"
     ),
     'events':f"<p>{s['events']:,} log entries · {s['start']} – {s['end']} UTC</p>"+chart(['Rejected name checks','Accepted name checks','Trusted-number bypasses','Blocked numbers or prefixes','Recognition errors','Empty results, including retries','Unknown-number lookups','Other events'],s['e']),

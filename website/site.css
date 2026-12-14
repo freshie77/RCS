@@ -14,3 +14,10 @@
 .jump button{border-color:transparent;text-decoration:underline;text-underline-offset:4px}
 .recipient-group h2{margin-top:1em}
 .recipient-group>.fine{display:inline-block;padding:.7em 0}
+
+.contact section{background:var(--light);padding:clamp(1rem,4vw,2rem);margin:2rem 0;border:0;border-radius:8px}
+.contact h2{font-size:1.1rem;letter-spacing:0}
+.address{font-size:clamp(1rem,4vw,1.75rem);line-height:1.4}
+.contact button.cta{background:var(--ink);color:white;border:0;cursor:pointer;font:inherit;font-weight:650;margin:0 .6rem .45rem 0}
+.contact button.cta:hover{background:var(--sea)}
+.contact button[hidden]{display:none}

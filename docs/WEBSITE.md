@@ -12,4 +12,12 @@ The website includes the household observation, screening decisions, methodology
 
 Cloudflare Pages project preventthering tracks main. Use no framework, default root, no environment variables, build command `python3 tools/build_site.py`, output directory `website`. Only that directory is public on Pages. Run the build from the repository root in a clean checkout. The checked-in HTML provides a dated baseline. The build refreshes the labeled blocks from the validated README on each push and reads recent README revisions for the cumulative chart. It never connects to the telephone service. A failed build must leave the last good deployment in place.
 
-Run `python3 -B -m unittest discover -s tests` and the build. Preview with a static host supporting extensionless HTML URLs. Verify the event counts and call totals against the marked README section, then check a narrow viewport, keyboard navigation and the correspondence links. Before publication, confirm the production hostname, HTTPS, subsequent automated build and GitHub visibility. Keep mail routing separate from Pages.
+Run `python3 -B -m unittest discover -s tests` and the build. Preview with a static host supporting extensionless HTML URLs. Verify the event counts and call totals against the marked README section, then check a narrow viewport, keyboard navigation and the correspondence links.
+
+## Verified launch state · December 14
+
+The site is written from my point of view. Keep the statement verbatim and maintain the original messages separately from explanatory copy. On the Pages production address, all six pages passed navigation, correspondence rendering and automated accessibility checks at 320, 768 and 1440 pixels. The statement matched the approved original. The public repository was verified by anonymous clone after a complete history review. The source tree, reporting code and historical statistics remain intact. The eight automated tests passed.
+
+The existing scheduled publisher was run manually as an end-to-end check. Its README-only commit 4591517 automatically triggered a successful production build. The published figures advanced from 488 to 491 log events and from 108 to 111 tracked calls. An unchanged run made no new commit. Pages uses a shallow clone, so the build fetches recent public history for the chart. If unavailable, it uses verified baseline points from docs/tracked-history.csv and the current README.
+
+Production URL: https://preventthering.pages.dev. The custom domain was attached and awaits verification of the root CNAME to preventthering.pages.dev. Check HTTPS, page contents and the mail records after DNS activation. The public contact link uses GitHub Issues. Keep IONOS mail records intact until an address is provisioned and tested.

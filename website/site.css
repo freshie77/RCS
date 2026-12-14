@@ -24,5 +24,7 @@
 .hero-actions .cta{margin-top:.6rem}
 .hero-actions .secondary-cta{background:transparent;color:#a8f0e2;border:1px solid #85cdbf}
 .hero-actions .secondary-cta:hover{background:#173e54;color:white}
+.demo{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(1.25rem,4vw,3rem);align-items:center;padding:2rem 0}.demo video{display:block;width:100%;height:auto;aspect-ratio:4/3;border-radius:10px;background:#102f45}.demo-copy h2{margin:.35rem 0 .7rem}.demo-copy p{max-width:38em}
 .stats-note{max-width:66em;padding:.8rem 1rem;border-left:3px solid var(--sea);background:#f2f8f7;font-size:.94rem}
+@media(max-width:850px){.demo{grid-template-columns:1fr;padding:2rem 0}.demo-copy{max-width:42em}}
 @media(max-width:480px){.hero-actions{align-items:stretch}.hero-actions .cta{text-align:center;flex:1 1 auto}}

@@ -94,7 +94,7 @@ Do not commit live SIP credentials, phone numbers, call recordings, transcripts,
 
 ## Licensing / evaluation
 
-This repository is private and intended as a development record and technical evaluation artifact. No license is granted by this repository's availability.
+This is a technical reference and development record. Publication does not grant a software license. See [usage and licensing](docs/LICENSING.md) and [the public deployment report](https://preventthering.org).
 
 
 ### Standalone naming

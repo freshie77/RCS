@@ -47,9 +47,16 @@ def render():
     history[s['snapshot']]=s['calls']
     trend=chart([date(k) for k in sorted(history)], [history[k] for k in sorted(history)])
     def metrics():
-        return '<div class="figures">'+''.join(f'<div><strong>{n:,}</strong>{name}</div>' for n,name in zip(s['e'][:3]+[s['calls']],['Rejected name checks','Accepted name checks','Trusted-number bypasses','Calls tracked since '+s['first']]))+'</div>'
+        return '<div class="figures">'+''.join(f'<div><strong>{n:,}</strong>{name}</div>' for n,name in zip(s['e'][:3],['Rejected name checks','Accepted name checks','Trusted-number bypasses']))+'</div>'
     sections={
-    'summary': f"<p>Log coverage · {s['start']} – {s['end']} UTC</p>"+metrics()+f"<p class='fine'>Daily snapshot · {date(s['snapshot'])} UTC. The first three figures count events. The fourth counts distinct calls over a shorter period.</p>",
+    'summary': (
+        f"<p><b>Screening events</b> · {s['start']} – {s['end']} UTC</p>"
+        + metrics()
+        + f"<div class='tracked'><strong>{s['calls']:,}</strong><div><b>Individually tracked calls</b>"
+          f"<br>{s['first']} – {s['last']} UTC</div>"
+          "<p>One call can generate several screening events. Here, each call counts once.</p></div>"
+          f"<p class='fine'>Daily snapshot · {date(s['snapshot'])} UTC</p>"
+    ),
     'events':f"<p>{s['events']:,} log entries · {s['start']} – {s['end']} UTC</p>"+chart(['Rejected name checks','Accepted name checks','Trusted-number bypasses','Blocked numbers or prefixes','Recognition errors','Empty results, including retries','Unknown-number lookups','Other events'],s['e']),
     'calls':f"<p>{s['calls']:,} distinct call IDs · {s['first']} – {s['last']} UTC</p>"+chart(['Name rejected','Name accepted','Trusted number','No definitive decision','Number or prefix blocked','Recognition error','Multiple decision types'],s['c'])+f"<p>The {s['legacy']:,} older entries without call IDs contribute only to event counts.</p>",
     'trend':trend if len(history)>1 else '<p>See the dated snapshots in the repository history.</p>',

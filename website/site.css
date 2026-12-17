@@ -28,3 +28,13 @@
 .stats-note{max-width:66em;padding:.8rem 1rem;border-left:3px solid var(--sea);background:#f2f8f7;font-size:.94rem}
 @media(max-width:850px){.demo{grid-template-columns:1fr;padding:2rem 0}.demo-copy{max-width:42em}}
 @media(max-width:480px){.hero-actions{align-items:stretch}.hero-actions .cta{text-align:center;flex:1 1 auto}}
+
+.public-question{background:var(--light);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.public-question-inner{padding:clamp(2rem,5vw,3.5rem) 0}
+.public-question h2{max-width:19em;font-size:clamp(2rem,4.2vw,3.1rem);margin:.35em 0 .55em}
+.public-question p{max-width:55em;font-size:1.08rem}
+.public-question-actions{display:flex;gap:1rem 1.5rem;align-items:center;flex-wrap:wrap;margin-top:1.2rem}
+.public-question-actions .cta{margin:0;background:var(--ink);color:white}
+.public-question-actions .cta:hover{background:var(--sea)}
+.public-question-link{font-weight:700}
+@media(max-width:600px){.public-question-actions{align-items:flex-start;flex-direction:column}}

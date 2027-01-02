@@ -49,6 +49,11 @@ def render():
     def metrics():
         return '<div class="figures">'+''.join(f'<div><strong>{n:,}</strong>{name}</div>' for n,name in zip(s['e'][:3],['Rejected name checks','Accepted name checks','Trusted-number bypasses']))+'</div>'
     sections={
+    'rejections': f"{s['e'][0]:,}",
+    'tracked': (
+        f"<strong>{s['calls']:,}</strong><div><b>Call IDs counted once</b>"
+        f"<br>{s['first']} – {s['last']} UTC</div>"
+    ),
     'summary': (
         f"<p><b>Screening events</b> · {s['start']} – {s['end']} UTC</p>"
         + metrics()
@@ -61,17 +66,21 @@ def render():
     'calls':f"<p>{s['calls']:,} distinct call IDs · {s['first']} – {s['last']} UTC</p>"+chart(['Name rejected','Name accepted','Trusted number','No definitive decision','Number or prefix blocked','Recognition error','Multiple decision types'],s['c'])+f"<p>The {s['legacy']:,} older entries without call IDs contribute only to event counts.</p>",
     'trend':trend if len(history)>1 else '<p>See the dated snapshots in the repository history.</p>',
     'date':date(s['snapshot'])+' UTC'}
-    for name in ('index','results','methodology'):
-        path=Path('website',name+'.html')
-        html=path.read_text()
-        for key,value in sections.items():
-            left,right=f'<!--{key}-->',f'<!--/{key}-->'
-            if left in html:
-                before,rest=html.split(left)
-                _,after=rest.split(right)
-                html=before+left+value+right+after
-        if '<!--date-->' not in html and '<!--summary-->' not in html:
-            raise ValueError('Missing date')
+    pages = {
+        'index': ('summary',),
+        'results': ('date', 'rejections', 'events', 'tracked', 'calls', 'trend'),
+        'methodology': ('date',),
+    }
+    for name, keys in pages.items():
+        path = Path('website', name + '.html')
+        html = path.read_text()
+        for key in keys:
+            left, right = f'<!--{key}-->', f'<!--/{key}-->'
+            if html.count(left) != 1 or html.count(right) != 1:
+                raise ValueError(f'{name} needs one {key} block')
+            before, rest = html.split(left)
+            _, after = rest.split(right)
+            html = before + left + sections[key] + right + after
         path.write_text(html)
 if __name__=='__main__':
     render()
